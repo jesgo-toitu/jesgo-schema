@@ -1,10 +1,10 @@
 {
   "$schema": "../jesgo.json",
   "$id": "/schema/treatment/radiotherapy_main_selector",
-  "jesgo:version": "1.0",
+  "jesgo:version": "1.1",
   "title": "放射線療法",
   "jesgo:valid": [
-    "2024-12-20"
+    "2026-05-01"
   ],
   "jesgo:copy": true,
   "type": "object",
@@ -53,6 +53,7 @@
         "核医学治療"
       ]
     },
+    "同時化学療法の種類": {},
     "治療内容": {
       "type": "array",
       "items": {
@@ -74,6 +75,29 @@
         "properties": {
           "その他治療目的": {
             "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "治療区分": {
+            "pattern": "^同時化学放射線治療"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "同時化学療法の種類": {
+            "type": "string",
+            "jesgo:required": [
+              "JSOG"
+            ],
+            "enum": [
+              "化学療法",
+              "化学療法＋免疫チェックポイント阻害剤"
+            ]
           }
         }
       }
