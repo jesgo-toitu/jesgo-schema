@@ -1,212 +1,195 @@
 {
-    "$schema": "../jesgo.json",
-    "$id": "/schema/VU/staging",
-    "jesgo:version": "1.1",
-    "jesgo:unique": true,
-    "type": "object",
-    "title": "病期診断",
-    "$comment": "外陰がんの病期診断.",
-    "jesgo:valid": [
-        "2027-01-01"
-    ],
-    "properties": {
-        "治療施行状況": {
-            "type": "string",
-            "enum": [
-                "初回手術施行例",
-                "術前治療後に手術施行",
-                "手術未施行例",
-                "手術療法、薬物療法、放射線療法を実施せず"
-            ],
-            "jesgo:required": [
-                "JSOG"
-            ]
-        },
-        "FIGO": {
-            "type": "string",
-            "jesgo:ui:listtype": "suggestlist",
-            "title": "FIGO分類(日産婦2022、FIGO2021)",
-            "jesgo:tag": "figo",
-            "enum": [
-                "Ⅰ期（亜分類不明）",
-                "ⅠA期",
-                "ⅠB期",
-                "Ⅱ期",
-                "Ⅲ期（亜分類不明）",
-                "ⅢA期",
-                "ⅢB期",
-                "ⅢC期",
-                "Ⅳ期（亜分類不明）",
-                "ⅣA期",
-                "ⅣB期"
-            ],
-            "jesgo:required": [
-                "JSOG"
-            ]
-        }
+  "$schema": "../jesgo.json",
+  "$id": "/schema/VU/staging",
+  "jesgo:version": "1.1",
+  "jesgo:unique": true,
+  "type": "object",
+  "title": "病期診断",
+  "$comment": "外陰がんの病期診断.",
+  "jesgo:valid": ["2027-01-01"],
+  "properties": {
+    "治療施行状況": {
+      "type": "string",
+      "enum": [
+        "初回手術施行例",
+        "術前治療後に手術施行",
+        "手術未施行例",
+        "手術療法、薬物療法、放射線療法を実施せず"
+      ],
+      "jesgo:required": ["JSOG"]
     },
-    "allOf": [
-        {
-            "if": {
-                "properties": {
-                    "治療施行状況": {
-                        "enum": [
-                            "初回手術施行例"
-                        ]
-                    }
-                }
-            },
-            "then": {
-                "properties": {
-                    "pTNM": {
-                        "$ref": "#/$defs/pTNM"
-                    },
-                    "cTNM": {},
-                    "ypTNM": {}
-                }
-            }
-        },
-        {
-            "if": {
-                "properties": {
-                    "治療施行状況": {
-                        "enum": [
-                            "手術未施行例",
-                            "手術療法、薬物療法、放射線療法を実施せず"
-                        ]
-                    }
-                }
-            },
-            "then": {
-                "properties": {
-                    "pTNM": {},
-                    "cTNM": {
-                        "$ref": "#/$defs/cTNM"
-                    },
-                    "ypTNM": {}
-                }
-            }
-        },
-        {
-            "if": {
-              "properties": {
-                "治療施行状況": {
-                  "const": "術前治療後に手術施行"
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "pTNM": {},
-                "cTNM": {
-                    "$ref": "#/$defs/cTNM"
-                },
-                "ypTNM": {
-                    "$ref": "#/$defs/ypTNM"
-                }
-              }
-            }
+    "FIGO": {
+      "type": "string",
+      "jesgo:ui:listtype": "suggestlist",
+      "title": "FIGO分類(日産婦2022、FIGO2021)",
+      "jesgo:tag": "figo",
+      "enum": [
+        "Ⅰ期（亜分類不明）",
+        "ⅠA期",
+        "ⅠB期",
+        "Ⅱ期",
+        "Ⅲ期（亜分類不明）",
+        "ⅢA期",
+        "ⅢB期",
+        "ⅢC期",
+        "Ⅳ期（亜分類不明）",
+        "ⅣA期",
+        "ⅣB期"
+      ],
+      "jesgo:required": ["JSOG"]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "治療施行状況": {
+            "enum": ["初回手術施行例"]
+          }
         }
-    ],
-    "$defs": {
-        "pTNM": {
-            "type": "object",
-            "title": "pTNM分類",
-            "jesgo:ui:subschemastyle": "row",
-            "properties": {
-                "T": {
-                    "$ref": "#/$defs/T"
-                },
-                "N": {
-                    "$ref": "#/$defs/N"
-                },
-                "M": {
-                    "$ref": "#/$defs/M"
-                }
-            }
-        },
-        "cTNM": {
-            "type": "object",
-            "title": "cTNM分類",
-            "jesgo:ui:subschemastyle": "row",
-            "properties": {
-                "T": {
-                    "$ref": "#/$defs/T"
-                },
-                "N": {
-                    "$ref": "#/$defs/N"
-                },
-                "M": {
-                    "$ref": "#/$defs/M"
-                }
-            }
-        },
-        "ypTNM": {
-            "type": "object",
-            "title": "ypTNM分類",
-            "jesgo:ui:subschemastyle": "row",
-            "properties": {
-              "T": {
-                "$ref": "#/$defs/T"
-              },
-              "N": {
-                "$ref": "#/$defs/N"
-              },
-              "M": {
-                "$ref": "#/$defs/M"
-              }
-            }
+      },
+      "then": {
+        "properties": {
+          "pTNM": {
+            "$ref": "#/$defs/pTNM"
           },
+          "cTNM": {},
+          "ypTNM": {}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "治療施行状況": {
+            "enum": ["手術未施行例", "手術療法、薬物療法、放射線療法を実施せず"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "pTNM": {},
+          "cTNM": {
+            "$ref": "#/$defs/cTNM"
+          },
+          "ypTNM": {}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "治療施行状況": {
+            "const": "術前治療後に手術施行"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "pTNM": {},
+          "cTNM": {
+            "$ref": "#/$defs/cTNM"
+          },
+          "ypTNM": {
+            "$ref": "#/$defs/ypTNM"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "pTNM": {
+      "type": "object",
+      "title": "pTNM分類",
+      "jesgo:ui:subschemastyle": "row",
+      "properties": {
         "T": {
-            "$id": "#T",
-            "title": "T分類",
-            "type": "string",
-            "enum": [
-                "TX：原発腫瘍の評価が不可能",
-                "T0：原発腫瘍を認めない",
-                "Tis：上皮内癌（浸潤前癌）；HPV関連高度扁平上皮内病変（VIN IIまたはIII）、HPV非依存性外陰上皮内腫瘍（分化型VIN）",
-                "T1：外陰、または外陰と会陰に限局する腫瘍",
-                "T1a：最大径2cm以下の腫瘍で間質浸潤1.0mm以下",
-                "T1b：最大径2cmをこえる腫瘍、および/または間質浸潤が1mmをこえる",
-                "T2：大きさに関係なく、尿道の下部1/3、腟の下部1/3、または肛門に浸潤する腫瘍",
-                "T3：大きさに関係なく、尿道の上部2/3、膣の上部2/3、膀胱粘膜、または直腸粘膜に浸潤する腫瘍",
-                "T4：骨盤骨に固着する腫瘍"
-            ],
-            "jesgo:required": [
-                "JSOG"
-            ]
+          "$ref": "#/$defs/T"
         },
         "N": {
-            "$id": "#N",
-            "title": "N分類",
-            "type": "string",
-            "enum": [
-                "領域リンパ節転移の評価が不可能",
-                "領域リンパ節転移なし",
-                "領域リンパ節における遊離腫瘍細胞が0.2mm以下、または1つのリンパ節断面に孤立細胞または200個以下の細胞からなる細胞集塊を認める",
-                "非固着性または非潰瘍性の領域リンパ節への腫瘍浸潤",
-                "領域リンパ節への腫瘍浸潤（直径が0.2mmをこえるが2.0mm以下）",
-                "領域リンパ節への腫瘍浸潤（2.0mmをこえるが5mm以下）",
-                "領域リンパ節への腫瘍浸潤（5mmをこえる）",
-                "節外浸潤を伴う領域リンパ節への腫瘍浸潤",
-                "固着性または潰瘍性を認める領域リンパ節への腫瘍浸潤"
-            ],
-            "jesgo:required": [
-                "JSOG"
-            ]
+          "$ref": "#/$defs/N"
         },
         "M": {
-            "$id": "#M",
-            "type": "string",
-            "title": "M分類",
-            "enum": [
-                "遠隔転移なし",
-                "遠隔転移あり",
-                "遠隔転移を判定するための最低必要な検索が行われなかった"
-            ],
-            "jesgo:required": [
-                "JSOG"
-            ]
+          "$ref": "#/$defs/M"
         }
+      }
+    },
+    "cTNM": {
+      "type": "object",
+      "title": "cTNM分類",
+      "jesgo:ui:subschemastyle": "row",
+      "properties": {
+        "T": {
+          "$ref": "#/$defs/T"
+        },
+        "N": {
+          "$ref": "#/$defs/N"
+        },
+        "M": {
+          "$ref": "#/$defs/M"
+        }
+      }
+    },
+    "ypTNM": {
+      "type": "object",
+      "title": "ypTNM分類",
+      "jesgo:ui:subschemastyle": "row",
+      "properties": {
+        "T": {
+          "$ref": "#/$defs/T"
+        },
+        "N": {
+          "$ref": "#/$defs/N"
+        },
+        "M": {
+          "$ref": "#/$defs/M"
+        }
+      }
+    },
+    "T": {
+      "$id": "#T",
+      "title": "T分類",
+      "type": "string",
+      "enum": [
+        "TX：原発腫瘍の評価が不可能",
+        "T0：原発腫瘍を認めない",
+        "Tis：上皮内癌（浸潤前癌）；HPV関連高度扁平上皮内病変（VINIIまたはIII）、HPV非依存性外陰上皮内腫瘍（分化型VIN）",
+        "T1：外陰、または外陰と会陰に限局する腫瘍",
+        "T1a：最大径2cm以下の腫瘍で間質浸潤1.0mm以下",
+        "T1b：最大径2cmをこえる腫瘍、および/または間質浸潤が1mmをこえる",
+        "T2：大きさに関係なく、尿道の下部1/3、腟の下部1/3、または肛門に浸潤する腫瘍",
+        "T3：大きさに関係なく、尿道の上部2/3、膣の上部2/3、膀胱粘膜、または直腸粘膜に浸潤する腫瘍",
+        "T4：骨盤骨に固着する腫瘍"
+      ],
+      "jesgo:required": ["JSOG"]
+    },
+    "N": {
+      "$id": "#N",
+      "title": "N分類",
+      "type": "string",
+      "enum": [
+        "NX：領域リンパ節転移の評価が不可能",
+        "N0：領域リンパ節転移なし",
+        "N0（i＋）：領域リンパ節における遊離腫瘍細胞が0.2mm以下、または1つのリンパ節断面に孤立細胞または200個以下の細胞からなる細胞集塊を認める",
+        "N1：非固着性または非潰瘍性の領域リンパ節への腫瘍浸潤",
+        "N1mi：領域リンパ節への腫瘍浸潤（直径が0.2mmをこえるが2.0mm以下）",
+        "Na1：領域リンパ節への腫瘍浸潤（2.0mmをこえるが5mm以下）",
+        "N1b：領域リンパ節への腫瘍浸潤（5mmをこえる）",
+        "N1c：節外浸潤を伴う領域リンパ節への腫瘍浸潤",
+        "N2：固着性または潰瘍性を認める領域リンパ節への腫瘍浸潤"
+      ],
+      "jesgo:required": ["JSOG"]
+    },
+    "M": {
+      "$id": "#M",
+      "type": "string",
+      "title": "M分類",
+      "enum": [
+        "M0：遠隔転移なし",
+        "M1：遠隔転移あり",
+        "MX：遠隔転移を判定するための最低必要な検索が行われなかった"
+      ],
+      "jesgo:required": ["JSOG"]
     }
+  }
 }
